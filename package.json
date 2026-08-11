@@ -1,0 +1,20 @@
+{
+  "name": "history-timeline",
+  "version": "1.0.0",
+  "description": "东西方历史交汇图谱",
+  "main": "server.js",
+  "bin": "server.js",
+  "pkg": {
+    "assets": [
+      "HistoryTimeLine/大事件.html"
+    ]
+  },
+  "scripts": {
+    "build": "pkg . --targets node18-win-x64 --output HistoryTimeline.exe"
+  },
+  "devDependencies": {
+    "@yao-pkg/pkg": "^6.22.0",
+    "nexe": "^5.0.0-beta.4",
+    "pkg": "^5.8.1"
+  }
+}
