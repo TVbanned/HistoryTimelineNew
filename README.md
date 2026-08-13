@@ -2,14 +2,14 @@
 
 东西方历史交汇图谱（14—20 世纪）项目：前端时间线可视化 + PHP 后端接口 + 定制管理后台，部署在阿里云 ECS。
 
-## 一、代码仓库（两个 GitHub 仓库）
+## 一、代码仓库
 
-| 仓库 | 地址 | 内容 |
-| --- | --- | --- |
-| 前端 | https://github.com/TVbanned/HistoryTimeline.git | `index.html` 时间线页面 |
-| 后端/脚手架 | https://github.com/TVbanned/HistoryTimelineNew.git | `api.php`、`admin.html`、`admin_api.php`、部署脚本等 |
+单一仓库：https://github.com/TVbanned/HistoryTimelineNew.git
 
-本地目录：`HistoryTimelineNew/` 内嵌前端子目录 `HistoryTimeLine/`。
+| 目录 | 内容 |
+| --- | --- |
+| 根目录 | `api.php`、`admin.html`、`admin_api.php`、`init.sql`、部署脚本等（后端 / 后台） |
+| `HistoryTimeLine/` | `index.html`、`大事件.html`（前端时间线页面） |
 
 ## 二、阿里云服务器连接信息
 
@@ -39,10 +39,10 @@
 
 ## 五、新电脑克隆 + 连接步骤
 
-1. 安装 Git，克隆项目（`--recurse-submodules` 会一并拉取前端子模块 `HistoryTimeLine`）：
+1. 安装 Git，克隆项目：
 
    ```bash
-   git clone --recurse-submodules https://github.com/TVbanned/HistoryTimelineNew.git
+   git clone https://github.com/TVbanned/HistoryTimelineNew.git
    cd HistoryTimelineNew
    ```
 
