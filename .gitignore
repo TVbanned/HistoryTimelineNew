@@ -4,3 +4,8 @@ build/
 dist/
 .pkg-cache/
 __pycache__/
+
+# 敏感凭据：切勿提交到公开仓库
+OpenClaw.pem
+*.pem
+*.key
