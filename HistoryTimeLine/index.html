@@ -19,6 +19,8 @@ h1::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .switch i{display:block;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .28s cubic-bezier(.34,1.35,.44,1)}
 body.dark .switch{background:linear-gradient(90deg,#7d6238,var(--gold))}
 body.dark .switch i{transform:translateX(20px)}
+.admin-link{display:inline-flex;align-items:center;font-size:12px;color:var(--sub);text-decoration:none;padding:4px 12px;border:1px solid var(--border);border-radius:999px;transition:all .18s}
+.admin-link:hover{color:var(--gold);border-color:var(--gold)}
 .toolbar{height:40px;flex:none;display:flex;justify-content:center;align-items:center;gap:7px}
 .toolbar button{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:all .18s}
 .toolbar button:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.12)}
@@ -88,7 +90,7 @@ body.dark #china .head::before{background:linear-gradient(180deg,rgba(0,0,0,.62)
 .tip small{color:var(--sub);font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.5px}
 @media(max-width:700px){header{height:auto;flex-wrap:wrap;gap:7px}h1{font-size:14px;letter-spacing:1.5px}h1::before,h1::after{width:16px}.legend{justify-content:center}.event label{max-width:130px}}
 </style></head><body>
-<header><h1>东西方历史交汇图谱（14世纪—20世纪）</h1><div class="legend"><span><b style="background:#c34b3c"></b>明帝</span><span><b style="background:#7350a5"></b>清帝</span><span><b style="background:#1677b8"></b>民国政权</span><span><b style="background:#e67e22"></b>中国事件</span><span><b style="background:#3288b8"></b>西方时期</span><span><b style="background:#18a786"></b>西方事件</span></div><div class="theme" id="theme">☀️<span class="switch"><i></i></span>🌙</div></header>
+<header><h1>东西方历史交汇图谱（14世纪—20世纪）</h1><div class="legend"><span><b style="background:#c34b3c"></b>明帝</span><span><b style="background:#7350a5"></b>清帝</span><span><b style="background:#1677b8"></b>民国政权</span><span><b style="background:#e67e22"></b>中国事件</span><span><b style="background:#3288b8"></b>西方时期</span><span><b style="background:#18a786"></b>西方事件</span></div><div class="theme" id="theme">☀️<span class="switch"><i></i></span>🌙</div><a class="admin-link" href="http://39.96.61.144/admin.html" target="_blank" rel="noopener">管理后台</a></header>
 <div class="toolbar"><button id="minus">−</button><span id="pct">100%</span><button id="plus">+</button><button id="reset">↺</button></div>
 <div id="wrap"><main class="layout" id="layout"><section class="side" id="china"><div class="head">中国<small>明清皇帝 · 民国政权 · 中轴事件</small></div><i class="inner-axis"></i></section><section class="side" id="west"><div class="head">西方<small>时期 · 政治 · 科技</small></div><i class="inner-axis"></i></section><i class="central-axis"></i><div class="center-years" id="centerYears"></div></main></div><div class="tip" id="tip"></div>
 <script>
