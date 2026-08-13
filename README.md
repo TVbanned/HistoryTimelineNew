@@ -6,7 +6,7 @@
 
 | 仓库 | 地址 | 内容 |
 | --- | --- | --- |
-| 前端 | https://github.com/TVbanned/HistoryTimeLine.git | `index.html` 时间线页面 |
+| 前端 | https://github.com/TVbanned/HistoryTimeline.git | `index.html` 时间线页面 |
 | 后端/脚手架 | https://github.com/TVbanned/HistoryTimelineNew.git | `api.php`、`admin.html`、`admin_api.php`、部署脚本等 |
 
 本地目录：`HistoryTimelineNew/` 内嵌前端子目录 `HistoryTimeLine/`。
