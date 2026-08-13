@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>东西方历史交汇图谱</title>
+<style>
+:root{--bg:#f4efe5;--bg2:#eae3d2;--text:#2b2620;--sub:#8b7f6a;--card:#fdfbf6;--line:#c8bda2;--west-line:#2f7fae;--border:#ddd3bf;--head:#faf7ee;--label:#fffdf8;--gold:#b08d4f;--gold-soft:rgba(176,141,79,.45);--serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;--shadow:0 1px 2px rgba(80,65,35,.07),0 4px 14px rgba(80,65,35,.06)}
+body.dark{--bg:#16171d;--bg2:#0f1016;--text:#e9e3d4;--sub:#8f897b;--card:#20222a;--line:#4b4d59;--west-line:#5cb2e0;--border:#373947;--head:#1b1d25;--label:#24262f;--gold:#c9a35f;--gold-soft:rgba(201,163,95,.42);--shadow:0 1px 2px rgba(0,0,0,.35),0 6px 18px rgba(0,0,0,.3)}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;overflow:hidden;background:linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;transition:background .35s,color .35s}
+::selection{background:var(--gold);color:#fff}
+header{position:relative;height:56px;flex:none;display:flex;align-items:center;justify-content:center;gap:26px;padding:7px 18px;background:var(--head);border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(60,50,30,.05);z-index:10000;transition:background .35s,border-color .35s}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft) 25%,var(--gold-soft) 75%,transparent)}
+h1{margin:0;font-family:var(--serif);font-size:17px;font-weight:600;letter-spacing:3px;display:flex;align-items:center;gap:14px}
+h1::before,h1::after{content:"";width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+h1::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;padding:2px 10px;border:1px solid var(--border);border-radius:999px;background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,.04);transition:background .35s,border-color .35s}
+.legend b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.theme{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px}
+.switch{width:42px;height:22px;border-radius:15px;background:var(--border);padding:2px;box-shadow:inset 0 1px 3px rgba(0,0,0,.14);transition:background .3s}
+.switch i{display:block;width:18px;height:18px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.28);transition:transform .28s cubic-bezier(.34,1.35,.44,1)}
+body.dark .switch{background:linear-gradient(90deg,#7d6238,var(--gold))}
+body.dark .switch i{transform:translateX(20px)}
+.toolbar{height:40px;flex:none;display:flex;justify-content:center;align-items:center;gap:7px}
+.toolbar button{width:28px;height:28px;border-radius:50%;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:14px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.06);transition:all .18s}
+.toolbar button:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.toolbar button:active{transform:scale(.93)}
+.toolbar span{width:46px;text-align:center;font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+#wrap{flex:1;overflow:auto;padding:0 16px 40px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#wrap::-webkit-scrollbar{width:10px;height:10px}
+#wrap::-webkit-scrollbar-track{background:transparent}
+#wrap::-webkit-scrollbar-thumb{border:3px solid transparent;border-radius:8px;background:var(--line);background-clip:content-box}
+#wrap::-webkit-scrollbar-thumb:hover{border:3px solid transparent;background:var(--gold);background-clip:content-box}
+.layout{position:relative;display:grid;grid-template-columns:1fr 1fr}
+.center-years{position:absolute;left:50%;top:0;bottom:0;width:4%;pointer-events:none;z-index:9}
+.center-year{position:absolute;left:50%;width:50px;transform:translate(-50%,-50%);font-family:var(--serif);font-size:10px;font-weight:500;letter-spacing:1px;color:var(--sub);text-align:center}
+.center-year::before,.center-year::after{content:"";position:absolute;top:50%;width:max(0px,calc(50% - 27px));height:1px;background:var(--line)}
+.center-year::before{right:calc(100% + 2px)}
+.center-year::after{left:calc(100% + 2px)}
+.side{position:relative;min-width:0;border-right:1px solid var(--border)}
+.side:last-child{border:0}
+.head{position:sticky;top:0;z-index:9999;text-align:center;background:transparent;padding:9px 0 7px;font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:6px;color:#f5f0e3}
+#china .head::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:300vw;margin-left:-150vw;background:linear-gradient(180deg,rgba(28,24,18,.84),rgba(28,24,18,.68));border-bottom:1px solid var(--gold-soft);pointer-events:none;z-index:-1}
+.head small{display:block;margin-top:2px;color:rgba(245,240,227,.6);font-size:10px;font-weight:400;letter-spacing:2.5px}
+body.dark #china .head::before{background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,.45))}
+.central-axis{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,var(--line) 3%,var(--line) 97%,transparent);z-index:8;pointer-events:none}
+.inner-axis{position:absolute;top:0;bottom:0;left:8%;width:0;border-left:1px dashed var(--line);opacity:.55;z-index:2}
+.dynasty{position:absolute;left:8%;right:0;z-index:1;pointer-events:none;border-left:3px solid}
+.dynasty.ming{background:linear-gradient(90deg,rgba(196,70,49,.09),rgba(196,70,49,.02));border-color:rgba(196,70,49,.4)}
+.dynasty.qing{background:linear-gradient(90deg,rgba(109,73,150,.09),rgba(109,73,150,.02));border-color:rgba(109,73,150,.4)}
+.dynasty.republic{background:linear-gradient(90deg,rgba(22,119,184,.1),rgba(22,119,184,.02));border-color:rgba(22,119,184,.45)}
+.era{position:absolute;left:8%;right:4px;z-index:70;min-height:6px;cursor:pointer;transition:filter .2s}
+.era:hover{z-index:80;filter:brightness(1.15) saturate(1.08)}
+.china-era{right:22%}
+.era div{height:100%;padding:2px 8px 0;border-radius:4px;display:flex;align-items:flex-start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;font-size:12px;font-weight:600;letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 3px rgba(0,0,0,.15)}
+.west-start{position:absolute;left:8%;right:0;height:1px!important;border-top:1px solid var(--west-line);cursor:pointer}
+.west-start span{position:absolute;left:50%;top:-13px;transform:translateX(-50%);display:block;line-height:24px;color:var(--west-line);font-size:13px;font-weight:600;letter-spacing:.6px;background:var(--bg);padding:0 10px;border:1px solid transparent;border-radius:999px;white-space:nowrap;z-index:190;transition:border-color .2s,background .2s,box-shadow .2s}
+.west-start:hover span,.west-start.affected span{border-color:var(--west-line);background:var(--card);box-shadow:0 2px 7px rgba(0,0,0,.12)}
+.china-start{position:absolute;left:8%;right:0;height:1px!important;cursor:pointer}
+.china-start span{position:absolute;left:50%;top:-13px;transform:translateX(-50%);display:block;line-height:24px;font-size:13px;font-weight:600;letter-spacing:.6px;background:var(--bg);padding:0 10px;border:1px solid transparent;border-radius:999px;white-space:nowrap;z-index:190;text-align:center;transition:border-color .2s,background .2s,box-shadow .2s}
+.china-start.ming{border-top:1px solid #c44b3c}
+.china-start.ming span{color:#c44b3c}
+.china-start.ming:hover span,.china-start.ming.affected span{border-color:#c44b3c;background:var(--card);box-shadow:0 2px 7px rgba(0,0,0,.12)}
+.china-start.qing{border-top:1px solid #7350a5}
+.china-start.qing span{color:#7350a5}
+.china-start.qing:hover span,.china-start.qing.affected span{border-color:#7350a5;background:var(--card);box-shadow:0 2px 7px rgba(0,0,0,.12)}
+.china-start.republic{border-top:1px solid #1677b8}
+.china-start.republic span{color:#1677b8}
+.china-start.republic:hover span,.china-start.republic.affected span{border-color:#1677b8;background:var(--card);box-shadow:0 2px 7px rgba(0,0,0,.12)}
+.west-range{display:none;position:absolute;left:0;top:0;width:100%;z-index:3;background:linear-gradient(90deg,rgba(50,136,184,.2),rgba(50,136,184,.07));border:1px solid rgba(50,136,184,.55);border-radius:3px;pointer-events:none}
+.china-start.ming .west-range{background:linear-gradient(90deg,rgba(196,70,49,.18),rgba(196,70,49,.06));border:1px solid rgba(196,70,49,.5)}
+.china-start.qing .west-range{background:linear-gradient(90deg,rgba(109,73,150,.18),rgba(109,73,150,.06));border:1px solid rgba(109,73,150,.5)}
+.china-start.republic .west-range{background:linear-gradient(90deg,rgba(22,119,184,.18),rgba(22,119,184,.06));border:1px solid rgba(22,119,184,.5)}
+.west-start:hover .west-range,.china-start:hover .west-range{display:block}
+.event{position:absolute;left:0;right:3px;z-index:200;display:flex;align-items:flex-start;pointer-events:none;transition:transform .18s}
+.event:hover{z-index:9998!important;transform:scale(1.02)}
+.event.west-event{right:auto;width:24%}
+.event.west-event .dot{left:33.333333%}
+.event.west-event label{margin-left:calc(33.333333% + 10px);max-width:calc(66.666667% - 20px)}
+.dot{width:9px;height:9px;position:absolute;left:8%;top:0;transform:translateX(-50%) translateY(-50%);border-radius:50%;box-shadow:0 0 0 2.5px var(--bg),0 1px 3px rgba(0,0,0,.3);transition:transform .18s;pointer-events:auto;cursor:pointer}
+.event:hover .dot{transform:translateX(-50%) translateY(-50%) scale(1.3)}
+.event label{margin-left:calc(8% + 10px);max-width:220px;padding:3px 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-radius:5px;border:1px solid var(--border);background:var(--label);font-size:10px;letter-spacing:.3px;box-shadow:var(--shadow);transform:translateY(-50%);transition:border-color .2s,box-shadow .2s,background .35s;pointer-events:auto;cursor:pointer}
+.event:hover label{border-color:var(--gold);box-shadow:0 3px 10px rgba(0,0,0,.14)}
+.event.cn-event{left:auto;right:0}
+.event.cn-event .dot{left:100%}
+.event.cn-event label{margin-left:auto;margin-right:10px;text-align:right}
+#china .head{padding-left:8%}
+#west .head{padding-left:8%}
+.tip{display:none;position:fixed;z-index:10001;background:var(--card);border:1px solid var(--border);border-top:2px solid var(--gold);padding:8px 13px;border-radius:8px;font-family:var(--serif);font-size:12px;letter-spacing:1px;box-shadow:0 10px 28px rgba(0,0,0,.2);pointer-events:none}
+.tip small{color:var(--sub);font-family:"PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.5px}
+@media(max-width:700px){header{height:auto;flex-wrap:wrap;gap:7px}h1{font-size:14px;letter-spacing:1.5px}h1::before,h1::after{width:16px}.legend{justify-content:center}.event label{max-width:130px}}
+</style></head><body>
+<header><h1>东西方历史交汇图谱（14世纪—20世纪）</h1><div class="legend"><span><b style="background:#c34b3c"></b>明帝</span><span><b style="background:#7350a5"></b>清帝</span><span><b style="background:#1677b8"></b>民国政权</span><span><b style="background:#e67e22"></b>中国事件</span><span><b style="background:#3288b8"></b>西方时期</span><span><b style="background:#18a786"></b>西方事件</span></div><div class="theme" id="theme">☀️<span class="switch"><i></i></span>🌙</div></header>
+<div class="toolbar"><button id="minus">−</button><span id="pct">100%</span><button id="plus">+</button><button id="reset">↺</button></div>
+<div id="wrap"><main class="layout" id="layout"><section class="side" id="china"><div class="head">中国<small>明清皇帝 · 民国政权 · 中轴事件</small></div><i class="inner-axis"></i></section><section class="side" id="west"><div class="head">西方<small>时期 · 政治 · 科技</small></div><i class="inner-axis"></i></section><i class="central-axis"></i><div class="center-years" id="centerYears"></div></main></div><div class="tip" id="tip"></div>
+<script>
+let ming=[];
+let qing=[];
+let republic=[];
+let cn=[];
+let we=[];
+let west=[];
+const MIN=1300,MAX=1950;let scale=1;const Y=y=>Number(y);const pos=y=>(Y(y)-MIN)*4*scale;const height=()=> (MAX-MIN)*4*scale;
+let eventPriority={};
+let expandedEvents=new Set();
+let detailEvents=new Set();
+function loadData(){fetch("api.php",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(d=>{ming=d.ming;qing=d.qing;republic=d.republic;cn=d.cn;we=d.we;west=d.west;eventPriority=d.eventPriority;expandedEvents=new Set(d.expandedEvents);detailEvents=new Set(d.detailEvents);render()}).catch(e=>{console.error("数据加载失败",e);document.querySelector("#wrap").innerHTML='<div style="padding:60px;text-align:center;color:var(--sub);font-size:14px">数据加载失败：请检查 api.php 是否可用</div>'})}function detailLevel(){return scale<.55?1:scale<2?2:scale<4?3:4}
+function priorityOf(name){return eventPriority[name]|| (detailEvents.has(name)?5:expandedEvents.has(name)?4:3)}
+function addEra(el,a,hue,cls=''){a.forEach((x,i)=>{let e=document.createElement('div');e.className='era'+(cls?' '+cls:'');e.style.top=pos(x[1])+'px';e.style.height=Math.max(7,pos(x[2])-pos(x[1]))+'px';e.dataset.n=x[0];e.dataset.s=x[1];e.dataset.e=x[2];const d=document.createElement('div');d.textContent=x[0];const color=`${hue+(i*19)%70},68%,${42+(i%4)*5}%`;d.style.background=`linear-gradient(90deg,hsla(${color},.92) 0%,hsla(${color},.78) 32%,hsla(${color},.28) 72%,hsla(${color},0) 100%)`;e.append(d);el.append(e)})}
+function addWestStarts(el,a){a.forEach((x,i)=>{let e=document.createElement('div');e.className='west-start';e.style.top=pos(x[1])+'px';e.dataset.n=x[0];e.dataset.s=x[1];e.dataset.e=x[2];e.dataset.note=x[3]||'';let label=document.createElement('span');label.textContent=x[0];let range=document.createElement('i');range.className='west-range';range.style.height=Math.max(4,pos(x[2])-pos(x[1]))+'px';e.append(label,range);el.append(e)})}
+function addChinaStarts(el,a,dynasty,cols){a.forEach((x,i)=>{let e=document.createElement('div');e.className='china-start '+dynasty;e.style.top=pos(x[1])+'px';if(cols){e.style.left=cols[i][0];e.style.right=cols[i][1]}e.dataset.n=x[0];e.dataset.s=x[1];e.dataset.e=x[2];e.dataset.note=x[3]||'';let label=document.createElement('span');label.textContent=x[0];if(cols?.[i][2]){label.style.left=cols[i][2];label.dataset.left=cols[i][2]}let range=document.createElement('i');range.className='west-range';range.style.height=Math.max(4,pos(x[2])-pos(x[1]))+'px';e.append(label,range);el.append(e)})}
+function addEvents(el,a,color,startYears=new Set(),center=false){let lastTop=null,lastLabel=null,lastShift=0;[...a].filter(x=>priorityOf(x[0])<=detailLevel()).sort((x,y)=>Y(x[1])-Y(y[1])).forEach((x,i,arr)=>{let e=document.createElement('div');e.className='event '+(center?'cn-event':'west-event');e.style.top=pos(x[1])+'px';e.style.zIndex=200+arr.length-i;e.dataset.n=x[0];e.dataset.s=x[1];e.dataset.note=x[2]||'';let dot=document.createElement('i');dot.className='dot';dot.style.background=color;let l=document.createElement('label');l.textContent=x[0];e.append(dot,l);el.append(e);if(e.style.top===lastTop&&lastLabel){lastShift+=lastLabel.offsetWidth+6;l.style.maxWidth='none';l.style.flex='none';if(center)l.style.marginRight=(10+lastShift)+'px';else l.style.marginLeft=`calc(33.333333% + ${10+lastShift}px)`}else{lastTop=e.style.top;lastShift=0}lastLabel=l})}
+function resolveCollisions(){document.querySelectorAll('.china-start span,.west-start span').forEach(s=>{s.style.transform='';s.style.left=s.dataset.left||''});const all=[...document.querySelectorAll('.china-start,.west-start')],N=all.length,GAP=8,shifts=new Array(N).fill(0);for(let iter=0;iter<6;iter++){let chg=false;for(let i=0;i<N;i++){const s=all[i].querySelector('span');if(s)s.style.transform=`translateX(calc(-50% + ${shifts[i]}px))`}for(let i=0;i<N;i++){const sA=all[i].querySelector('span');if(!sA)continue;const rA=sA.getBoundingClientRect(),isCA=all[i].classList.contains('china-start');for(let j=i+1;j<N;j++){const sB=all[j].querySelector('span');if(!sB)continue;const rB=sB.getBoundingClientRect();if(rA.bottom<=rB.top||rA.top>=rB.bottom)continue;const ol=Math.min(rA.right,rB.right)-Math.max(rA.left,rB.left);if(ol<=0)continue;const add=(ol+GAP)/2,isCB=all[j].classList.contains('china-start');if(isCA!==isCB){if(isCA){shifts[i]+=add;shifts[j]-=add}else{shifts[i]-=add;shifts[j]+=add}}else{const cA=rA.left+rA.width*.5,cB=rB.left+rB.width*.5;if(cA<cB){shifts[i]-=add;shifts[j]+=add}else{shifts[i]+=add;shifts[j]-=add}}chg=true}}if(!chg)break}}
+function render(){let c=document.querySelector('#china'),w=document.querySelector('#west');c.querySelectorAll('.era,.event,.dynasty,.china-start').forEach(x=>x.remove());w.querySelectorAll('.event,.west-start').forEach(x=>x.remove());let cy=document.querySelector('#centerYears');cy.innerHTML='';[c,w,cy].forEach(x=>x.style.height=height()+'px');for(let y=1300;y<=1950;y+=scale<.7?100:scale<1.4?50:25){let m=document.createElement('b');m.className='center-year';m.style.top=pos(y)+'px';m.textContent=y;cy.append(m)};[['ming',1368,1644],['qing',1644,1912],['republic',1912,1949]].forEach(x=>{let d=document.createElement('i');d.className='dynasty '+x[0];d.style.top=pos(x[1])+'px';d.style.height=(pos(x[2])-pos(x[1]))+'px';c.append(d)});addChinaStarts(c,ming,'ming');addChinaStarts(c,qing,'qing');addChinaStarts(c,republic,'republic',[['8%','61.3333%'],['38.6667%','0','25%']]);addWestStarts(w,we);let cnStartYears=new Set([...ming,...qing].map(x=>pos(x[1])));addEvents(c,cn,'#e67e22',cnStartYears,true);let westStartYears=new Set(we.map(x=>pos(x[1])));addEvents(w,west,'#18a786',westStartYears);bindTip();resolveCollisions()}
+function bindTip(){let t=document.querySelector('#tip'),starts=[...document.querySelectorAll('.west-start')],cstarts=[...document.querySelectorAll('.china-start')];document.querySelectorAll('.era,.event,.west-start,.china-start').forEach(e=>{e.onmouseenter=()=>{if(e.classList.contains('west-start')){let range=e.querySelector('.west-range').getBoundingClientRect();starts.forEach(x=>{let label=x.querySelector('span').getBoundingClientRect();x.classList.toggle('affected',x!==e&&label.bottom>=range.top&&label.top<=range.bottom)})}if(e.classList.contains('china-start')){let range=e.querySelector('.west-range').getBoundingClientRect();cstarts.forEach(x=>{let label=x.querySelector('span').getBoundingClientRect();x.classList.toggle('affected',x!==e&&label.bottom>=range.top&&label.top<=range.bottom)})}t.innerHTML=`${e.dataset.n}<br><small>${e.dataset.s}${e.dataset.e?' — '+e.dataset.e:''}</small>${e.dataset.note?'<br><br><small>'+e.dataset.note+'</small>':''}`;t.style.display='block'};e.onmousemove=v=>{t.style.left=v.clientX+14+'px';t.style.top=v.clientY-8+'px'};e.onmouseleave=()=>{starts.forEach(x=>x.classList.remove('affected'));cstarts.forEach(x=>x.classList.remove('affected'));t.style.display='none'}})}
+function update(v){let w=document.querySelector('#wrap'),r=w.scrollTop/Math.max(1,w.scrollHeight-w.clientHeight);scale=Math.min(6,Math.max(.35,v));document.querySelector('#pct').textContent=Math.round(scale*100)+'%';render();requestAnimationFrame(()=>w.scrollTop=r*(w.scrollHeight-w.clientHeight))}document.querySelector('#plus').onclick=()=>update(scale*1.25);document.querySelector('#minus').onclick=()=>update(scale/1.25);document.querySelector('#reset').onclick=()=>update(1);document.querySelector('#theme').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light')};if(localStorage.getItem('theme')==='dark')document.body.classList.add('dark');document.querySelector('#wrap').onwheel=e=>{if(e.ctrlKey){e.preventDefault();update(e.deltaY>0?scale/1.12:scale*1.12)}};loadData();
+</script></body></html>
