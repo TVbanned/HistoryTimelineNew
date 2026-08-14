@@ -79,6 +79,9 @@ td.note{color:var(--sub);max-width:260px}
       <input type="password" id="pwd" placeholder="请输入密码" autocomplete="current-password">
     </div>
     <button class="primary" id="loginBtn">登录</button>
+    <div style="text-align:center;margin-top:12px">
+      <a href="http://39.96.61.144/historytimeline/" target="_blank" rel="noopener" style="font-size:13px;color:var(--sub);text-decoration:none">← 回到主页</a>
+    </div>
     <div class="err" id="loginErr"></div>
   </div>
 
@@ -86,7 +89,10 @@ td.note{color:var(--sub);max-width:260px}
   <div id="mainView" class="hidden">
     <header>
       <h1>时间线数据管理 <span class="badge" id="count"></span></h1>
-      <button id="logoutBtn">退出登录</button>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button id="homeBtn">回到主页</button>
+        <button id="logoutBtn">退出登录</button>
+      </div>
     </header>
     <div class="toolbar">
       <select id="fSide">
@@ -180,11 +186,18 @@ td.note{color:var(--sub);max-width:260px}
 
 <script>
 const API='admin_api.php';
+const TOKEN_KEY='htl_admin_token';
 let allRows=[];
 let editingId=null;
 
+function getToken(){try{return localStorage.getItem(TOKEN_KEY)||'';}catch(e){return '';}}
+function setToken(t){try{if(t)localStorage.setItem(TOKEN_KEY,t);else localStorage.removeItem(TOKEN_KEY);}catch(e){}}
+
 function api(action,data){
-  return fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action},data||{})),credentials:'same-origin'})
+  const headers={'Content-Type':'application/json'};
+  const tk=getToken();
+  if(tk)headers['X-Auth-Token']=tk;
+  return fetch(API,{method:'POST',headers,body:JSON.stringify(Object.assign({action},data||{}))})
     .then(r=>r.json());
 }
 
@@ -206,23 +219,29 @@ document.getElementById('loginBtn').addEventListener('click',async()=>{
   if(!pw){err.textContent='请输入密码';return;}
   try{
     const res=await api('login',{password:pw});
-    if(res.ok){showMain();document.getElementById('pwd').value='';}
+    if(res.ok){setToken(res.token);showMain();document.getElementById('pwd').value='';}
     else{err.textContent=res.error||'密码错误';}
   }catch(e){err.textContent='网络错误，请重试';}
 });
 document.getElementById('pwd').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('loginBtn').click();});
 
 document.getElementById('logoutBtn').addEventListener('click',async()=>{
-  await api('logout');
+  try{await api('logout');}catch(e){}
+  setToken('');
   showLogin();
 });
+
+document.getElementById('homeBtn').addEventListener('click',()=>{window.open('http://39.96.61.144/historytimeline/','_blank');});
 
 // 初始检查登录态
 api('check').then(r=>{if(r.authed)showMain();else showLogin();});
 
 function loadList(){
   api('list').then(res=>{
-    if(!res.ok){alert(res.error||'加载失败');return;}
+    if(!res.ok){
+      if(res.error==='未登录'){setToken('');showLogin();return;}
+      alert(res.error||'加载失败');return;
+    }
     allRows=res.rows||[];
     render();
   }).catch(()=>alert('加载数据失败'));

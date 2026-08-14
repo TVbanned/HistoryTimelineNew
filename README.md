@@ -63,7 +63,10 @@
 5. 同步文件到服务器：
 
    ```bash
-   scp -i OpenClaw.pem HistoryTimeLine/index.html api.php admin.html admin_api.php root@39.96.61.144:/www/wwwroot/39.96.61.144/
+   scp -i OpenClaw.pem HistoryTimeLine/index.html root@39.96.61.144:/www/wwwroot/39.96.61.144/historytimeline/index.html
+   scp -i OpenClaw.pem HistoryTimeLine/大事件.html root@39.96.61.144:/www/wwwroot/39.96.61.144/historytimeline/大事件.html
+   scp -i OpenClaw.pem admin.html admin_api.php api.php root@39.96.61.144:/www/wwwroot/39.96.61.144/
+   （或直接运行 deploy.ps1；根目录 index.html 为博客主页，由 TLMap 工作区维护，勿覆盖）
    ```
 
 ## 六、本地调试说明
